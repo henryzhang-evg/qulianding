@@ -91,15 +91,18 @@ app.post('/api/webhook', async (req, res) => {
   }
 });
 
-// 启动服务器
-app.listen(PORT, () => {
-  console.log(`服务器运行在 http://localhost:${PORT}`);
-  console.log(`健康检查: http://localhost:${PORT}/health`);
-  console.log(`主接口: http://localhost:${PORT}/api/webhook`);
-  if (!process.env.WEBHOOK_URL) {
-    console.warn('⚠️  警告: 请在 .env 文件中配置 WEBHOOK_URL');
-  }
-});
-
+// 导出 Express 应用（Vercel 需要）
 module.exports = app;
+
+// 本地开发时启动服务器（Vercel 部署时不会执行）
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`服务器运行在 http://localhost:${PORT}`);
+    console.log(`健康检查: http://localhost:${PORT}/health`);
+    console.log(`主接口: http://localhost:${PORT}/api/webhook`);
+    if (!process.env.WEBHOOK_URL) {
+      console.warn('⚠️  警告: 请在 .env 文件中配置 WEBHOOK_URL');
+    }
+  });
+}
 

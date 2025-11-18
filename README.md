@@ -178,3 +178,38 @@ npm start
 ```bash
 npm run dev
 ```
+
+## 部署到 Vercel
+
+项目已配置好 Vercel 部署，可以直接部署：
+
+### 方法一：通过 Vercel CLI
+
+1. 安装 Vercel CLI：
+```bash
+npm i -g vercel
+```
+
+2. 在项目目录下登录并部署：
+```bash
+vercel
+```
+
+3. 配置环境变量：
+```bash
+vercel env add WEBHOOK_URL
+```
+
+### 方法二：通过 Vercel 网站
+
+1. 将代码推送到 GitHub/GitLab/Bitbucket
+2. 在 [Vercel](https://vercel.com) 导入项目
+3. 在项目设置中添加环境变量：
+   - `WEBHOOK_URL`: 你的 webhook 链接
+4. 点击部署
+
+### 注意事项
+
+- Vercel 会自动检测 `vercel.json` 配置文件
+- 环境变量需要在 Vercel 项目设置中配置，不能使用 `.env` 文件
+- 部署后，接口地址为：`https://your-project.vercel.app/api/webhook`
